@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Mix Catemu</title>
+<meta name="description" content="Radio Mix Catemu — Sonidos que conectan · 100% ONLINE. Transmitiendo desde Catemu, Chile.">
+<meta property="og:title" content="Radio Mix Catemu">
+<meta property="og:description" content="Sonidos que conectan · 100% ONLINE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040c25;
+    --bg-2:#0a1838;
+    --bg-3:#0d2256;
+    --surface:#0b1a3d;
+    --surface-2:#122552;
+    --border:#1f3b7a;
+    --border-soft:rgba(80,140,255,.18);
+    --text:#ffffff;
+    --muted:#a9b6d9;
+    --muted-2:#7a86aa;
+    --red:#e23b4b;
+    --red-2:#ff5566;
+    --red-dark:#3a0b14;
+    --yellow:#ffd54a;
+    --green:#25d366;
+    --blue-glow:#3a6dff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ========== HEADER ========== */
+  .top{
+    position:sticky;top:0;z-index:100;
+    background:#030a1e;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 20px rgba(0,0,0,.4);
+  }
+  .top-inner{
+    max-width:1280px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand-top{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue';font-size:22px;letter-spacing:2px}
+  .brand-top .radio-icon{font-size:22px}
+  .brand-top em{font-style:normal;color:var(--text)}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:28px;flex-wrap:wrap}
+  nav a{color:var(--muted);font-size:14px;font-weight:500;transition:.2s}
+  nav a:hover{color:var(--text)}
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:16px 20px 20px;
+    background:
+      radial-gradient(60% 50% at 50% 0%,rgba(58,109,255,.25),transparent 70%),
+      linear-gradient(180deg,#071232 0%,#0a1a44 60%,#081432 100%);
+    border-bottom:1px solid var(--border);
+  }
+  /* decorative vertical bars pattern */
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 2px,transparent 2px,transparent 60px);
+    pointer-events:none;
+  }
+  .hero-wrap{
+    max-width:1200px;margin:0 auto;position:relative;
+    background:linear-gradient(180deg,rgba(10,26,68,.6),rgba(7,18,50,.6));
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:24px 24px 28px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 20px 60px rgba(0,0,0,.4);
+  }
+  @media (max-width:900px){.hero-wrap{grid-template-columns:1fr}}
+  .hero-left{text-align:center}
+  .eq-bars{
+    font-size:18px;letter-spacing:4px;color:rgba(130,170,255,.35);
+    margin-bottom:20px;font-family:monospace;
+  }
+  .logo-img{
+    width:120px;height:120px;margin:0 auto 10px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:transparent;
+  }
+  .logo-img img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(20,45,100,.5);
+    border:1px solid rgba(80,140,255,.35);
+    color:#cfe0ff;font-size:11px;letter-spacing:2px;font-weight:600;
+    margin-bottom:14px;
+  }
+  .title-stack{position:relative;margin:10px 0;line-height:.9;font-family:'Bebas Neue';letter-spacing:3px}
+  .title-stack .t{display:block;color:#ffffff}
+  .title-stack .ghost-top{font-size:clamp(20px,3.5vw,32px);color:rgba(150,170,220,.22);margin-bottom:-4px}
+  .title-stack .main{font-size:clamp(32px,5.5vw,54px);color:#fff;text-shadow:0 2px 20px rgba(58,109,255,.3)}
+  .title-stack .ghost-bot{font-size:clamp(20px,3.5vw,32px);color:rgba(150,170,220,.22);margin-top:-4px}
+  .tagline{
+    font-size:13px;letter-spacing:2px;font-weight:700;margin:14px 0 18px;color:#fff;
+  }
+  .socials{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .soc{
+    width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700;
+    transition:.25s;position:relative;
+    box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2);
+    border:2px solid rgba(255,255,255,.12);
+  }
+  .soc:hover{transform:translateY(-4px) scale(1.05)}
+  .soc svg{width:20px;height:20px;fill:#fff}
+  .soc.yt{background:radial-gradient(circle at 30% 30%,#ff2e2e,#c80000)}
+  .soc.fb{background:radial-gradient(circle at 30% 30%,#2e7cff,#0f4bd1)}
+  .soc.ig{background:conic-gradient(from 45deg at 50% 50%,#f09433,#e6683c,#dc2743,#cc2366,#bc1888,#f09433)}
+  .soc.x{background:radial-gradient(circle at 30% 30%,#2a2a2a,#000)}
+  .soc.wa{background:radial-gradient(circle at 30% 30%,#3de57c,#128c3f)}
+
+  /* ========== PLAYER CARD ========== */
+  .player-box{
+    background:linear-gradient(180deg,#0a1a3e,#0a1230);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  .player-head{
+    padding:14px 18px;
+    background:linear-gradient(180deg,#0e2456,#0a1a3e);
+    border-bottom:1px solid var(--border);
+    text-align:center;
+    font-size:13px;letter-spacing:2px;font-weight:700;color:#fff;
+  }
+  .player-head .dot-live{display:inline-block;width:10px;height:10px;background:#ff2e2e;border-radius:50%;box-shadow:0 0 12px #ff2e2e;margin-right:8px;animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+  .player-box iframe{width:100%;height:200px;border:0;background:#000;display:block}
+
+  /* ========== SECTIONS ========== */
+  section{padding:12px 20px 30px}
+  .cols-wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  @media (max-width:1000px){.cols-wrap{grid-template-columns:1fr}}
+  .col{
+    background:linear-gradient(180deg,#0a1838,#060f28);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:24px 20px;
+    min-height:400px;
+  }
+  .col-head{
+    text-align:center;font-family:'Bebas Neue';font-size:28px;letter-spacing:3px;
+    margin:0 0 20px;color:#fff;
+  }
+  .col-sub{
+    text-align:center;font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;
+    margin:24px 0 16px;color:#fff;
+  }
+  .items{display:flex;flex-direction:column;gap:12px}
+  .item{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(80,140,255,.12);
+    border-radius:12px;padding:12px;
+    transition:.2s;
+  }
+  .item:hover{background:rgba(58,109,255,.08);border-color:var(--blue-glow)}
+  .thumb{
+    width:62px;height:62px;border-radius:10px;flex-shrink:0;
+    display:grid;place-items:center;
+    font-family:'Bebas Neue';font-size:22px;letter-spacing:1px;
+    color:#fff;background:linear-gradient(135deg,#1a3178,#0a1838);
+    border:1px solid rgba(80,140,255,.25);
+    overflow:hidden;
+  }
+  .thumb.c1{background:linear-gradient(135deg,#d4a94a,#8a6a1d)}
+  .thumb.c2{background:linear-gradient(135deg,#2c4a96,#0f1f4d)}
+  .thumb.c3{background:linear-gradient(135deg,#f5f5f5,#c0c0c0);color:#0a1838}
+  .thumb.c4{background:linear-gradient(135deg,#8b5a2b,#3a2410);color:#ffd54a}
+  .thumb.c5{background:linear-gradient(135deg,#1a5f3a,#0b2d1a)}
+  .thumb.c6{background:linear-gradient(135deg,#f0d060,#a07a1a);color:#2a1a00}
+  .thumb.c7{background:linear-gradient(135deg,#f2f2f2,#d0d0d0);color:#0a1838}
+  .thumb.c8{background:linear-gradient(135deg,#8a4a2a,#3a1a0a)}
+  .thumb.c9{background:linear-gradient(135deg,#f0e0d0,#c0a080);color:#5a3a1a}
+  .thumb.c10{background:linear-gradient(135deg,#4a2a1a,#1a0a05);color:#d4a94a}
+  .thumb.c11{background:linear-gradient(135deg,#f5d0d0,#d85a7a);color:#fff}
+  .thumb.c12{background:linear-gradient(135deg,#1a1a1a,#000);color:#89cfff}
+  .item-info{flex:1;min-width:0}
+  .item-info .name{font-weight:700;font-size:14px;color:#fff;margin:0 0 4px}
+  .item-info .meta{font-size:11px;color:var(--muted-2);letter-spacing:.5px}
+  .item-info .meta a{color:#89cfff}
+
+  /* Instagram column */
+  .ig-head{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(80,140,255,.12);border-radius:12px;padding:12px;margin-bottom:12px}
+  .ig-head .avatar{width:54px;height:54px;border-radius:50%;background:conic-gradient(from 45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888,#f09433);display:grid;place-items:center;padding:3px}
+  .ig-head .avatar div{width:100%;height:100%;border-radius:50%;background:#0a1838;display:grid;place-items:center;font-family:'Bebas Neue';color:#fff;font-size:18px}
+  .ig-head .info{flex:1;min-width:0}
+  .ig-head .info strong{display:block;font-size:14px}
+  .ig-head .info small{display:block;color:var(--muted-2);font-size:11px}
+  .ig-stats{display:flex;gap:16px;margin-top:6px;font-size:11px}
+  .ig-stats span{color:var(--muted)}
+  .ig-stats b{color:#fff;font-size:13px;display:block}
+  .ig-follow{
+    display:block;text-align:center;padding:12px;border-radius:12px;
+    background:linear-gradient(90deg,#4267B2,#5b7bd3);color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;
+  }
+  .ig-post{
+    position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1/1;margin-bottom:10px;
+    display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:16px;
+    border:1px solid rgba(80,140,255,.15);
+  }
+  .ig-post small{display:block;color:#a9b6d9;font-size:10px;margin-top:6px;font-weight:500;letter-spacing:1px}
+  .ig-post-1{background:linear-gradient(135deg,#1a2050,#0a1838)}
+  .ig-post-2{background:linear-gradient(135deg,#2a1838,#1a1a3a)}
+  .ig-post-3{background:linear-gradient(135deg,#1a3050,#0a1a30)}
+  .ig-post-4{background:linear-gradient(135deg,#301838,#1a0a2a)}
+
+  /* ========== EMERGENCIAS ========== */
+  .emerg-section{padding:20px;max-width:1280px;margin:0 auto}
+  .emerg-box{
+    background:linear-gradient(180deg,#3a0b14,#1a0509);
+    border:1px solid rgba(226,59,75,.4);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 60px rgba(226,59,75,.15);
+  }
+  .emerg-title{
+    text-align:center;font-family:'Bebas Neue';font-size:34px;letter-spacing:3px;
+    color:#ff8a8a;margin:0 0 6px;
+  }
+  .emerg-sub{text-align:center;color:#ffb0b0;font-size:13px;margin:0 0 24px}
+  .emerg-grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(5,1fr);
+  }
+  @media (max-width:1100px){.emerg-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:500px){.emerg-grid{grid-template-columns:1fr}}
+  .emerg-card{
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(226,59,75,.25);
+    border-radius:14px;padding:16px;text-align:center;
+  }
+  .emerg-card strong{display:block;font-size:14px;margin-bottom:10px;color:#fff}
+  .emerg-btn{
+    display:block;padding:12px;border-radius:999px;
+    background:linear-gradient(180deg,var(--red-2),var(--red));
+    color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px;
+    margin-top:8px;transition:.2s;
+    box-shadow:0 4px 16px rgba(226,59,75,.4),inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .emerg-btn:hover{transform:translateY(-2px)}
+  .emerg-btn:first-of-type{margin-top:0}
+
+  /* ========== FOOTER ========== */
+  footer{
+    text-align:center;padding:30px 20px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--border);margin-top:20px;background:#030918;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a href="/" class="brand-top">
+      <span class="radio-icon">📻</span>
+      <span>RADIO <em>MIX CATEMU</em></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#top">Inicio</a></li>
+        <li><a href="#escucha">En vivo</a></li>
+        <li><a href="#redes">Redes sociales</a></li>
+        <li><a href="#publicaciones">Noticias</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero" id="escucha">
+  <div class="hero-wrap">
+
+    <div class="hero-left">
+      <div class="eq-bars">▂ ▄ ▆ █ ▆ ▄ ▂ ▄ ▆ █ ▆ ▄ ▂</div>
+
+      <div class="logo-img">
+        <img alt="Logo original de Radio Mix Catemu" src="data:image/jpeg;base64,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"/>
+      </div>
+
+      <div class="badge-pill"><span>📡</span>TRANSMITIENDO DESDE CATEMU, CHILE</div>
+
+      <div class="title-stack">
+        <span class="t ghost-top">RADIO MIX CATEMU</span>
+        <span class="t main">RADIO MIX CATEMU</span>
+        <span class="t ghost-bot">RADIO MIX CATEMU</span>
+      </div>
+
+      <div class="tagline">SONIDOS QUE CONECTAN · 100% ONLINE</div>
+
+      <div class="socials">
+        <a class="soc yt" href="https://www.youtube.com/@RadioMixCatemu" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+        </a>
+        <a class="soc fb" href="https://www.facebook.com/RadioMixCatemuOficial/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <a class="soc ig" href="https://www.instagram.com/radiomixcatemu/?hl=es" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.3.4a3.9 3.9 0 0 1 2.2 2.2c.2.5.3 1.1.4 2.3.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.3a3.9 3.9 0 0 1-2.2 2.2c-.5.2-1.1.3-2.3.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.3-.4a3.9 3.9 0 0 1-2.2-2.2c-.2-.5-.3-1.1-.4-2.3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.3a3.9 3.9 0 0 1 2.2-2.2c.5-.2 1.1-.3 2.3-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.9a6.9 6.9 0 1 0 0 13.8 6.9 6.9 0 0 0 0-13.8zm0 11.4a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm7.2-11.7a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0z"/></svg>
+        </a>
+        <a class="soc x" href="https://x.com/RmixCatemu" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8-9.2L1 2h7l4.8 6.3zm-1.2 18h1.8L6.4 3.9H4.5z"/></svg>
+        </a>
+        <a class="soc wa" href="https://wa.me/56920287385" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .9 1-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="player-box">
+        <div class="player-head"><span class="dot-live"></span>EN VIVO · RADIO MIX CATEMU</div>
+        <iframe src="https://zeno.fm/player/radiomixcatemu" allow="autoplay" title="Reproductor Radio Mix Catemu"></iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="redes">
+  <div class="cols-wrap">
+
+    <!-- ========== ASOCIADOS ========== -->
+    <div class="col">
+      <h2 class="col-head">🤝 ASOCIADOS</h2>
+      <div class="items">
+        <a class="item" href="https://www.facebook.com/radioAlegriaLlayLlay" target="_blank" rel="noopener">
+          <div class="thumb c5">RA</div>
+          <div class="item-info"><p class="name">Radio Alegría Llay Llay</p><p class="meta">Visitar Facebook ↗</p></div>
+        </a>
+        <a class="item" href="https://www.facebook.com/ktmunauta" target="_blank" rel="noopener">
+          <div class="thumb c2">KT</div>
+          <div class="item-info"><p class="name">Ktmunauta</p><p class="meta">Visitar Facebook ↗</p></div>
+        </a>
+        <a class="item" href="https://www.facebook.com/mirckoaudioproducciones.mirckomixx" target="_blank" rel="noopener">
+          <div class="thumb c7">MA</div>
+          <div class="item-info"><p class="name">MirckoAudio Producciones</p><p class="meta">Visitar Facebook ↗</p></div>
+        </a>
+        <a class="item" href="https://www.facebook.com/DvjPatoMixx" target="_blank" rel="noopener">
+          <div class="thumb c10">PM</div>
+          <div class="item-info"><p class="name">DVJ PATO MIX</p><p class="meta">Visitar Facebook ↗</p></div>
+        </a>
+      </div>
+
+      <h2 class="col-sub">PYMES DEL VALLE DE ACONCAGUA</h2>
+      <div class="items">
+        <a class="item" href="https://www.instagram.com/jardinelementalsantiz/" target="_blank" rel="noopener">
+          <div class="thumb c5">JE</div>
+          <div class="item-info"><p class="name">Jardín Elemental Santiz</p><p class="meta">@jardinelementalsantiz</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/studio_candle_arancibia/" target="_blank" rel="noopener">
+          <div class="thumb c3">SC</div>
+          <div class="item-info"><p class="name">Studio Candle Arancibia</p><p class="meta">@studio_candle_arancibia</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/masasdebarrio/" target="_blank" rel="noopener">
+          <div class="thumb c4">MB</div>
+          <div class="item-info"><p class="name">Masas del Barrio</p><p class="meta">@masasdebarrio</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/delicias.emba/" target="_blank" rel="noopener">
+          <div class="thumb c4">DE</div>
+          <div class="item-info"><p class="name">Delicias Emba</p><p class="meta">@delicias.emba</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/pechera__y__oficio/" target="_blank" rel="noopener">
+          <div class="thumb c9">PO</div>
+          <div class="item-info"><p class="name">Pechera &amp; Oficio</p><p class="meta">@pechera__y__oficio</p></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ========== INSTAGRAM ========== -->
+    <div class="col" id="publicaciones">
+      <h2 class="col-head">📸 INSTAGRAM</h2>
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin:0 0 14px">
+        Sigue nuestras novedades en <a href="https://www.instagram.com/radiomixcatemu/" target="_blank" style="color:#89cfff">@radiomixcatemu</a>
+      </p>
+
+      <div class="ig-head">
+        <div class="avatar"><div>RM</div></div>
+        <div class="info">
+          <strong>radiomixcatemu</strong>
+          <small>Radio Mix Catemu</small>
+          <div class="ig-stats">
+            <span><b>9,6 K</b>publicaciones</span>
+            <span><b>5,1 K</b>seguidores</span>
+            <span><b>4,2 K</b>siguiendo</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="ig-follow" href="https://www.instagram.com/radiomixcatemu/" target="_blank" rel="noopener">📷 Seguir en Instagram</a>
+
+      <a class="ig-post ig-post-1" href="https://www.instagram.com/p/DhRpcW0NoIG" target="_blank" rel="noopener">
+        <div>ÚLTIMO MINUTO<br>#CATEMU<br>CONFIRMAN HALLAZGO DE HOMBRE FALLECIDO EN SANTA MARGARITA<small>@radiomixcatemu</small></div>
+      </a>
+      <a class="ig-post ig-post-2" href="https://www.instagram.com/radiomixcatemu/" target="_blank" rel="noopener">
+        <div>📍 CATEMU<br>Misa de Noche Buena<br>24 de diciembre · 20:30 hrs<small>@radiomixcatemu</small></div>
+      </a>
+      <a class="ig-post ig-post-3" href="https://www.instagram.com/radiomixcatemu/" target="_blank" rel="noopener">
+        <div>📍 CATEMU<br>CAMINO LA REDONDA NUEVAMENTE HABILITADO TRAS CRECIDA DEL RÍO ACONCAGUA<small>@radiomixcatemu</small></div>
+      </a>
+      <a class="ig-post ig-post-4" href="https://www.instagram.com/radiomixcatemu/" target="_blank" rel="noopener">
+        <div>📍 CATEMU<br>RECORRIDO NAVIDEÑO<br>Los Querubines · Domingo 27 · 18:00 hrs<small>@radiomixcatemu</small></div>
+      </a>
+
+      <a class="ig-follow" style="background:linear-gradient(90deg,#1a3178,#3a6dff)" href="https://www.instagram.com/radiomixcatemu/" target="_blank" rel="noopener">Ver más publicaciones</a>
+    </div>
+
+    <!-- ========== AUSPICIADORES ========== -->
+    <div class="col">
+      <h2 class="col-head">📢 AUSPICIADORES</h2>
+      <div class="items">
+        <a class="item" href="https://www.facebook.com/catemurural.rural" target="_blank" rel="noopener">
+          <div class="thumb c8">FA</div>
+          <div class="item-info"><p class="name">Funeraria Aguilera Catemu</p><p class="meta">Visitar Facebook ↗</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/joyas_.monse/" target="_blank" rel="noopener">
+          <div class="thumb c6">JM</div>
+          <div class="item-info"><p class="name">Joyas Monse</p><p class="meta">@joyas_.monse</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/papeleria_bo/" target="_blank" rel="noopener">
+          <div class="thumb c11">PB</div>
+          <div class="item-info"><p class="name">Papelería BO</p><p class="meta">@papeleria_bo</p></div>
+        </a>
+        <a class="item" href="https://www.instagram.com/agua_marina_studio/" target="_blank" rel="noopener">
+          <div class="thumb c12">AM</div>
+          <div class="item-info"><p class="name">Agua Marina Studio</p><p class="meta">@agua_marina_studio</p></div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== EMERGENCIAS ========== -->
+<div class="emerg-section">
+  <div class="emerg-box">
+    <h2 class="emerg-title">🚨 EMERGENCIAS CATEMU</h2>
+    <p class="emerg-sub">Contactos compartidos por Radio Mix Catemu.</p>
+    <div class="emerg-grid">
+      <div class="emerg-card">
+        <strong>🚒 Bomberos</strong>
+        <a class="emerg-btn" href="tel:132">📞 132</a>
+        <a class="emerg-btn" href="tel:342631219">📞 34 2 631219</a>
+      </div>
+      <div class="emerg-card">
+        <strong>🚓 Carabineros</strong>
+        <a class="emerg-btn" href="tel:133">📞 133</a>
+        <a class="emerg-btn" href="tel:342334170">📞 34 2 334170</a>
+      </div>
+      <div class="emerg-card">
+        <strong>🚑 SAMU</strong>
+        <a class="emerg-btn" href="tel:131">📞 131</a>
+      </div>
+      <div class="emerg-card">
+        <strong>🏛️ Emergencia Municipal Catemu</strong>
+        <a class="emerg-btn" href="tel:+56990563560">📞 +56 9 9056 3560</a>
+      </div>
+      <div class="emerg-card">
+        <strong>🛡️ Seguridad Pública</strong>
+        <a class="emerg-btn" href="tel:+56932320699">📞 +56 9 3232 0699</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © Radio Mix Catemu · Sonidos que conectan · 100% ONLINE
+</footer>
+
+</body>
+</html>
