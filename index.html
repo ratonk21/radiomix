@@ -83,6 +83,30 @@
   .fono.bomberos{--c:#b30f27}.fono.carabineros{--c:#00643a}.fono.ambulancia{--c:#b8430b}.fono.pdi{--c:#10316f}
   .fono.forestal{--c:#6f3d08}.fono.municipal{--c:#00657d}.fono.seguridad{--c:#374151}.fono.mujer{--c:#5f2491}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+#rmc_overlay{position:fixed;inset:0;z-index:9999;pointer-events:auto;
+  font-family:'Lato',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#fff}
+#rmc_overlay .rmc_bg{position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 50% 42%, #16337a 0%, #0b1f4d 55%, #061233 100%)}
+#rmc_stage{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation;
+  transition:opacity .55s ease}
+#rmc_brand{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  opacity:0;transform:scale(.90);
+  transition:opacity .55s ease, transform .6s cubic-bezier(.2,.9,.3,1.2);z-index:2}
+#rmc_brand img{width:min(72vw,520px);height:auto;max-height:70vh;object-fit:contain;
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(108,180,255,.35))}
+#rmc_brand.on{opacity:1;transform:scale(1)}
+#rmc_skip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);
+  font-size:11px;color:#d5def2;opacity:.55;z-index:3;
+  letter-spacing:.24em;text-transform:uppercase;pointer-events:none;
+  font-weight:700;transition:opacity .4s ease}
+#rmc_skip.off{opacity:0}
+#rmc_overlay.gone{opacity:0;transition:opacity .4s ease;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#rmc_stage,#rmc_brand,#rmc_skip,#rmc_overlay{transition:none}#rmc_skip{display:none}}
+</style>
 </head>
 <body>
 
@@ -192,6 +216,180 @@
 
 <script>
   document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+<div id="rmc_overlay">
+  <div class="rmc_bg"></div>
+  <canvas id="rmc_stage"></canvas>
+  <div id="rmc_brand"><img id="rmc_logo" alt=""></div>
+  <div id="rmc_skip">toca para entrar</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const overlay = document.getElementById('rmc_overlay');
+const kill = ()=>{ if (!overlay) return; overlay.classList.add('gone'); setTimeout(()=>{ overlay && overlay.remove(); }, 450); };
+if (!overlay) return;
+if (REDUCE){ kill(); return; }
+
+function traceBoundary(inside, sx, sy, maxIt){
+  const D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  const out=[]; let cx=sx, cy=sy, back=4, it=0;
+  do{ out.push({x:cx, y:cy}); let found=false;
+    for(let i=1;i<=8;i++){ const d=(back+i)%8, nx=cx+D[d][0], ny=cy+D[d][1];
+      if(inside(nx,ny)){ back=(d+4)%8; cx=nx; cy=ny; found=true; break; } }
+    if(!found) break; it++;
+  } while((cx!==sx || cy!==sy) && it<maxIt);
+  return out;
+}
+function labelAndTrace(grid, w, h){
+  const idx=(x,y)=>y*w+x, inB=(x,y)=>x>=0&&y>=0&&x<w&&y<h, ink=(x,y)=>inB(x,y)&&grid[idx(x,y)]===1;
+  const maxIt=w*h*4, N8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  const comp=new Int32Array(w*h).fill(-1); let nc=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){ if(grid[idx(x,y)]===1 && comp[idx(x,y)]<0){ const st=[[x,y]]; comp[idx(x,y)]=nc;
+    while(st.length){ const [px,py]=st.pop(); for(const[dx,dy]of N8){ const nx=px+dx, ny=py+dy;
+      if(ink(nx,ny)&&comp[idx(nx,ny)]<0){ comp[idx(nx,ny)]=nc; st.push([nx,ny]); } } } nc++; } }
+  const components=[];
+  for(let c=0;c<nc;c++){ let sx=-1,sy=-1,count=0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){ if(comp[idx(x,y)]===c){ count++; if(sx<0){sx=x;sy=y;} } }
+    const ext=traceBoundary((x,y)=>ink(x,y)&&comp[idx(x,y)]===c, sx, sy, maxIt);
+    components.push({loop:ext, area:count}); }
+  components.sort((a,b)=>b.area-a.area); return components;
+}
+function resampleLoop(loop, n){ const m=loop.length; if(m<2) return loop.slice();
+  const cum=[0]; let per=0; for(let i=1;i<=m;i++){ const a=loop[i-1], b=loop[i%m]; per+=Math.hypot(b.x-a.x,b.y-a.y); cum.push(per); }
+  const out=[]; let j=0; for(let i=0;i<n;i++){ const t=per*i/n; while(j<m && cum[j+1]<t) j++;
+    const a=loop[j%m], b=loop[(j+1)%m], seg=cum[j+1]-cum[j]||1, f=(t-cum[j])/seg; out.push({x:a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f}); }
+  return out; }
+function smoothLoop(loop, passes){ let p=loop; const n=p.length;
+  for(let s=0;s<passes;s++){ const q=new Array(n); for(let i=0;i<n;i++){ const a=p[(i-1+n)%n], b=p[i], c=p[(i+1)%n];
+    q[i]={x:(a.x+2*b.x+c.x)/4, y:(a.y+2*b.y+c.y)/4}; } p=q; } return p; }
+function dft(x){ const N=x.length, out=[];
+  for(let k=0;k<N;k++){ let re=0, im=0; for(let n=0;n<N;n++){ const a=-2*Math.PI*k*n/N, c=Math.cos(a), s=Math.sin(a);
+    re+=x[n].re*c - x[n].im*s; im+=x[n].re*s + x[n].im*c; } re/=N; im/=N;
+    out.push({freq:(k<=N/2?k:k-N), amp:Math.hypot(re,im), phase:Math.atan2(im,re)}); }
+  out.sort((a,b)=>b.amp-a.amp); return out; }
+
+function runIntro(){
+  const INK = {fill:"rgba(255,255,255,", stroke:"#ffffff"};
+  const GLOW = "rgba(108,180,255,.65)";
+  const K = 72;
+  const TGT_W = 480;
+  const MIN_LOOP_PTS = 24;
+
+  const stg = document.getElementById("rmc_stage");
+  const ctx = stg.getContext("2d");
+  const brand = document.getElementById("rmc_brand");
+  const skip = document.getElementById("rmc_skip");
+  const brandImg = document.getElementById("rmc_logo");
+  const siteImg = document.querySelector('header img.logo') || document.querySelector('img.logo');
+  if (!siteImg) { kill(); return; }
+  brandImg.src = siteImg.src;
+
+  let W=0,H=0,DPR=1,scale=1,cx0=0,cy0=0,bbox=null,LOOPS=[];
+  let t=0, settle=0, phase="loading", raf=0, last=performance.now(), fading=false;
+
+  function perim(l){ let p=0; for(let i=0;i<l.length;i++){ const a=l[i], b=l[(i+1)%l.length]; p+=Math.hypot(b.x-a.x,b.y-a.y);} return p; }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2); W=stg.clientWidth; H=stg.clientHeight;
+    stg.width=W*DPR; stg.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    if(bbox){ const bw=bbox.mxx-bbox.mnx, bh=bbox.mxy-bbox.mny; scale=Math.min(W*0.72/bw, H*0.72/bh); }
+  }
+  window.addEventListener("resize", resize); resize();
+
+  function processLogoBitmap(img){
+    const ratio = img.naturalHeight / img.naturalWidth;
+    const w = TGT_W, h = Math.round(TGT_W * ratio);
+    const off = document.createElement('canvas'); off.width=w; off.height=h;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, w, h);
+    const d = octx.getImageData(0,0,w,h).data;
+    const grid = new Uint8Array(w*h);
+    for (let i=0; i<w*h; i++) grid[i] = d[i*4+3] > 128 ? 1 : 0;
+    const comps = labelAndTrace(grid, w, h);
+    if (comps.length === 0) throw new Error("sin componentes");
+    const minArea = comps[0].area * 0.02;
+    comps.filter(c => c.area >= minArea && c.loop.length >= MIN_LOOP_PTS).forEach(c => {
+      const per = perim(c.loop);
+      const n = Math.max(80, Math.min(420, Math.round(per / 1.6)));
+      const pts = smoothLoop(resampleLoop(c.loop, n), 3);
+      LOOPS.push({raw: pts.map(p=>({re:p.x, im:p.y})), trail: []});
+    });
+    if (LOOPS.length === 0) throw new Error("silueta vacía");
+    let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
+    LOOPS.forEach(o=>o.raw.forEach(p=>{ if(p.re<mnx)mnx=p.re; if(p.re>mxx)mxx=p.re; if(p.im<mny)mny=p.im; if(p.im>mxy)mxy=p.im; }));
+    cx0=(mnx+mxx)/2; cy0=(mny+mxy)/2; bbox={mnx,mny,mxx,mxy};
+    LOOPS.forEach(o=>{ const c=o.raw.map(p=>({re:p.re-cx0, im:p.im-cy0})); o.contour=c; o.ep=dft(c); o.n=c.length; delete o.raw; });
+    resize();
+    phase = "drawing";
+    last = performance.now();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function paintFill(alpha, useContour){
+    ctx.beginPath(); let any=false;
+    for(const o of LOOPS){ const src=useContour?o.contour:o.trail; if(src.length<2) continue;
+      const f=src[0]; ctx.moveTo(f.re!==undefined?f.re:f.x, f.re!==undefined?f.im:f.y);
+      for(let i=1;i<src.length;i++){ const q=src[i]; ctx.lineTo(q.re!==undefined?q.re:q.x, q.im!==undefined?q.im:q.y); }
+      ctx.closePath(); any=true; }
+    if(!any) return;
+    ctx.shadowColor=GLOW; ctx.shadowBlur=18;
+    ctx.fillStyle=INK.fill+alpha+")"; ctx.fill("evenodd");
+    ctx.strokeStyle=INK.stroke; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.lineWidth=1.4/scale; ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.save(); ctx.translate(W/2,H/2); ctx.scale(scale,scale);
+    if(phase==="done"){ paintFill(0.90, true); }
+    else if (phase !== "loading") {
+      const cA = phase==="settling" ? (1-settle) : 1;
+      for(const o of LOOPS){ let x=0,y=0; const kk=Math.min(K,o.n);
+        if(cA>0.02){ ctx.lineWidth=1/scale;
+          for(let i=0;i<kk;i++){ const e=o.ep[i], a=2*Math.PI*e.freq*t+e.phase; const nx=x+e.amp*Math.cos(a), ny=y+e.amp*Math.sin(a);
+            if(e.amp*scale>0.7){ ctx.strokeStyle="rgba(255,255,255,"+(0.08*cA)+")"; ctx.beginPath(); ctx.arc(x,y,e.amp,0,Math.PI*2); ctx.stroke(); }
+            ctx.strokeStyle="rgba(255,255,255,"+(0.28*cA)+")"; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
+            x=nx; y=ny; } }
+        else { for(let i=0;i<kk;i++){ const e=o.ep[i], a=2*Math.PI*e.freq*t+e.phase; x+=e.amp*Math.cos(a); y+=e.amp*Math.sin(a); } }
+        if(phase==="drawing") o.trail.push({x,y}); }
+      paintFill(phase==="settling" ? (0.28+0.62*settle) : 0.28, phase==="settling");
+      ctx.fillStyle="#eaf4ff"; ctx.shadowColor="rgba(108,180,255,1)"; ctx.shadowBlur=8;
+      for(const o of LOOPS){ const p=o.trail[o.trail.length-1]; if(!p||cA<0.1)continue;
+        ctx.beginPath(); ctx.arc(p.x,p.y,2/scale,0,Math.PI*2); ctx.fill(); }
+      ctx.shadowBlur=0;
+    }
+    ctx.restore();
+  }
+  function finish(){ if(fading) return; fading=true; phase="done";
+    if (skip) skip.classList.add("off");
+    setTimeout(()=>{
+      stg.style.opacity="0"; stg.style.transform="scale(1.04)"; stg.style.transition="opacity .55s ease, transform .55s ease";
+      if (brand) brand.classList.add("on");
+    }, 300);
+    setTimeout(()=>{ cancelAnimationFrame(raf); window.removeEventListener("resize",resize); kill(); }, 1500);
+  }
+  stg.addEventListener("pointerdown", finish);
+  function onKey(e){ if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); finish(); } }
+  window.addEventListener("keydown", onKey);
+
+  function loop(now){ const dt=Math.min(now-last,50)/1000; last=now;
+    if(phase==="drawing"){ t+=dt*0.30; if(t>=1){ t=1; phase="settling"; settle=0; } }
+    else if(phase==="settling"){ settle+=dt/0.6; if(settle>=1){ settle=1; finish(); } }
+    try{ draw(); }catch(e){ finish(); }
+    raf=requestAnimationFrame(loop);
+  }
+
+  if (siteImg.complete && siteImg.naturalWidth > 0) {
+    try { processLogoBitmap(siteImg); } catch(e){ kill(); }
+  } else {
+    siteImg.addEventListener('load', ()=>{ try { processLogoBitmap(siteImg); } catch(e){ kill(); } }, {once:true});
+    siteImg.addEventListener('error', kill, {once:true});
+  }
+  setTimeout(()=>{ if (overlay && document.body.contains(overlay)) kill(); }, 10000);
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',runIntro,{once:true}); else runIntro();
+})();
 </script>
 </body>
 </html>
