@@ -69,6 +69,19 @@
   .red[href*="youtube"]{background:#ff0000}
   .red[href*="wa.me"]{background:#25d366;color:#05331a}
   .red:hover{filter:brightness(1.12)}
+  .logo{width:min(260px,70%)}
+  header{padding-top:20px;padding-bottom:12px}
+  /* Emergencias: tarjetas de estilo profesional */
+  #emergencias .grilla{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+  #emergencias .fono{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1px solid rgba(255,255,255,.28);border-radius:12px;color:#fff;background:var(--c);background-image:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.22));box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s}
+  #emergencias .fono:hover{transform:translateY(-2px)}
+  #emergencias .icono{flex:0 0 46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.16)}
+  #emergencias .icono svg{width:26px;height:26px}
+  #emergencias .datos{display:flex;flex-direction:column;min-width:0}
+  #emergencias .nombre{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;opacity:.9}
+  #emergencias .fono b{font-size:1.45rem;color:#fff;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fono.bomberos{--c:#b30f27}.fono.carabineros{--c:#00643a}.fono.ambulancia{--c:#b8430b}.fono.pdi{--c:#10316f}
+  .fono.forestal{--c:#6f3d08}.fono.municipal{--c:#00657d}.fono.seguridad{--c:#374151}.fono.mujer{--c:#5f2491}
 </style>
 </head>
 <body>
@@ -141,19 +154,19 @@
     <h2>🚨 Números de emergencia</h2>
     <h3 class="sub">📍 Catemu</h3>
     <div class="grilla">
-      <a class="fono local" href="tel:+56342631219"><b>34 263 1219</b>Bomberos Catemu</a>
-      <a class="fono local" href="tel:+56342334170"><b>34 233 4170</b>Carabineros Catemu</a>
-      <a class="fono local" href="tel:+56990563560"><b>9 9056 3560</b>Emergencia Municipal Catemu</a>
-      <a class="fono local" href="tel:+56932320699"><b>9 3232 0699</b>Seguridad Pública</a>
+      <a class="fono local bomberos" href="tel:+56342631219"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.500-3 0-6 1.500-9z"/></svg></span><span class="datos"><span class="nombre">Bomberos Catemu</span><b>34 263 1219</b></span></a>
+      <a class="fono local carabineros" href="tel:+56342334170"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8l1.200 2.500 2.800.4-2 1.900.5 2.700-2.500-1.300-2.500 1.300.5-2.700-2-1.900 2.800-.4z"/></svg></span><span class="datos"><span class="nombre">Carabineros Catemu</span><b>34 233 4170</b></span></a>
+      <a class="fono local municipal" href="tel:+56990563560"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17v-5a5 5 0 0 1 10 0v5"/><path d="M4 20h16v-3H4zM12 2v2M4 5l1.500 1.500M20 5l-1.500 1.500"/></svg></span><span class="datos"><span class="nombre">Emergencia Municipal Catemu</span><b>9 9056 3560</b></span></a>
+      <a class="fono local seguridad" href="tel:+56932320699"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><span class="datos"><span class="nombre">Seguridad Pública</span><b>9 3232 0699</b></span></a>
     </div>
     <h3 class="sub">Nacionales</h3>
     <div class="grilla">
-      <a class="fono" href="tel:131"><b>131</b>Ambulancia (SAMU)</a>
-      <a class="fono" href="tel:132"><b>132</b>Bomberos</a>
-      <a class="fono" href="tel:133"><b>133</b>Carabineros</a>
-      <a class="fono" href="tel:134"><b>134</b>PDI</a>
-      <a class="fono" href="tel:130"><b>130</b>Incendios forestales (CONAF)</a>
-      <a class="fono" href="tel:1455"><b>1455</b>Orientación violencia contra la mujer</a>
+      <a class="fono ambulancia" href="tel:131"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="datos"><span class="nombre">Ambulancia (SAMU)</span><b>131</b></span></a>
+      <a class="fono bomberos" href="tel:132"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.500-3 0-6 1.500-9z"/></svg></span><span class="datos"><span class="nombre">Bomberos</span><b>132</b></span></a>
+      <a class="fono carabineros" href="tel:133"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8l1.200 2.500 2.800.4-2 1.900.5 2.700-2.500-1.300-2.500 1.300.5-2.700-2-1.900 2.800-.4z"/></svg></span><span class="datos"><span class="nombre">Carabineros</span><b>133</b></span></a>
+      <a class="fono pdi" href="tel:134"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></span><span class="datos"><span class="nombre">PDI</span><b>134</b></span></a>
+      <a class="fono forestal" href="tel:130"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/></svg></span><span class="datos"><span class="nombre">Incendios forestales (CONAF)</span><b>130</b></span></a>
+      <a class="fono mujer" href="tel:1455"><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 15 12 20 12 20z"/></svg></span><span class="datos"><span class="nombre">Orientación violencia contra la mujer</span><b>1455</b></span></a>
     </div>
   </section>
 
@@ -169,8 +182,8 @@
     </div>
     <h3 class="sub">📸 Últimas publicaciones de Instagram</h3>
     <!-- Elfsight Instagram Feed | Radio Mix Catemu -->
-    <script src="https://elfsightcdn.com/platform.js" async></script>
-    <div class="elfsight-app-0f80f9c3-7d37-4975-a825-80acaa6e5ee4" data-elfsight-app-lazy></div>
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-0f80f9c3-7d37-4975-a825-80acaa6e5ee4" data-elfsight-app-lazy></div>
   </section>
 
 </main>
